@@ -1,0 +1,55 @@
+/*
+  MONIDA design tokens + shared components
+  VOICE  calm operator, quietly premium
+  IDEA   a well-run front desk at night: dark lobby, one warm lamp, everything in its place
+  COLOUR taken from the logo: navy #112130 ground, Monida teal #178E90, white sparkles
+  TYPE   Montserrat (headings, from the wordmark) + Inter (body)
+*/
+:root{
+  color-scheme:dark;
+  --bg:#112130;--bg-2:#152839;--surface:rgba(255,255,255,.035);--line:rgba(255,255,255,.1);
+  --ink:#f2f5f6;--muted:#a7b6bf;--cream:#ffffff;
+  --brand:#178e90;--teal:#3cbcb6;--grad:linear-gradient(120deg,#2ab3ae 0%,#178e90 100%);
+  --radius:18px;--shadow:0 18px 40px -18px rgba(0,0,0,.6);
+  --head:"Montserrat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:108px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.8em 1.5em;border-radius:999px;font:600 16px/1.2 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{background:var(--grad);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18);box-shadow:0 10px 26px -10px rgba(23,142,144,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(23,142,144,.75)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:#fff;background:rgba(23,142,144,.12)}
+
+/* Placeholder marker — visible on purpose until details are confirmed */
+.ph{display:inline-block;border:1px dashed rgba(255,255,255,.4);color:#dfe7ea;border-radius:8px;padding:.1em .5em;font-size:.88em;font-style:normal}
+
+/* Logo */
+.logo-mark{display:block;height:auto}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Live logo: a light travels the infinity loop; the two stars twinkle.
+   The light layer is masked by the logo's own shape so it only glows on the ribbon. */
+.logo-live{position:relative;display:inline-block;width:var(--w,52px);aspect-ratio:418/458;flex:none}
+.logo-live>img,.logo-live>svg{position:absolute;inset:0;width:100%;height:100%}
+.logo-live .trail{-webkit-mask:url(../logo/monida-mark-320.webp) center/100% 100% no-repeat;mask:url(../logo/monida-mark-320.webp) center/100% 100% no-repeat;mix-blend-mode:screen}
+.logo-live .run{fill:none;stroke:#e9fffd;stroke-width:46;stroke-linecap:round;stroke-dasharray:120 880;opacity:.75;filter:blur(7px);animation:loop 6s linear infinite}
+.logo-live .halo{fill:url(#starGlow);opacity:0;transform-box:fill-box;transform-origin:center;animation:halo 3.2s ease-in-out infinite}
+.logo-live .star{fill:#fff;transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+.logo-live .s2 .halo,.logo-live .s2 .star{animation-delay:1.6s}
+@keyframes loop{to{stroke-dashoffset:-1000}}
+@keyframes twinkle{0%,60%,100%{transform:scale(1) rotate(0);opacity:1}78%{transform:scale(1.35) rotate(12deg);opacity:1}88%{transform:scale(.85) rotate(0);opacity:.85}}
+@keyframes halo{0%,60%,100%{opacity:0;transform:scale(.6)}78%{opacity:.95;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.logo-live .run,.logo-live .halo{display:none}}
