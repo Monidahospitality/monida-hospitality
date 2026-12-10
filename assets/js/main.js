@@ -41,28 +41,22 @@
       <a href="tel:${C.phoneE164}" data-ev="phone_click">Talk about ${escH(s.title.toLowerCase())} →</a>
     </article>`).join("");
 
-  // ---- Hero board tabs: Priorities / How it fits (auto-rotates until the visitor interacts) ----
+  // ---- Hero board tabs: "Our focus" by default; visitors switch to "Priorities" themselves ----
   const board = $("#board"), tabs = [...board.querySelectorAll('[role="tab"]')], sub = $("#bsub");
   const subs = { "t-pri": "This quarter", "t-fit": "Revenue on a solid base" };
   function show(id) {
     tabs.forEach((t) => { const on = t.id === id; t.setAttribute("aria-selected", String(on)); $("#" + t.getAttribute("aria-controls")).classList.toggle("on", on); });
     sub.textContent = subs[id];
   }
-  let rot = null;
-  const stopRot = () => { clearInterval(rot); rot = null; };
-  tabs.forEach((t) => t.addEventListener("click", () => { stopRot(); show(t.id); }));
+  tabs.forEach((t) => t.addEventListener("click", () => show(t.id)));
   board.addEventListener("keydown", (e) => {
     if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
     const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"), n = tabs[(i + 1) % tabs.length];
-    stopRot(); show(n.id); n.focus();
+    show(n.id); n.focus();
   });
   // Always land on "Our focus" — including when returning via the Back button
   show("t-fit");
   window.addEventListener("pageshow", (e) => { if (e.persisted) show("t-fit"); });
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    rot = setInterval(() => show(tabs.find((t) => t.getAttribute("aria-selected") !== "true").id), 6500);
-    board.addEventListener("pointerenter", stopRot, { once: true });
-  }
 
   // ---- Revenue / Cost / Compliance: live charts ----
   // Each chart draws left-to-right with a leading dot, then the dot blinks; the cycle repeats while visible.
@@ -125,7 +119,7 @@
     try {
       const r = await fetch(`https://formspree.io/f/${encodeURIComponent(C.formspreeId)}`, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(r.status);
-      form.reset(); msg.className = "msg ok"; msg.textContent = "Thanks — Pankaj will be in touch shortly."; track("form_submit");
+      form.reset(); msg.className = "msg ok"; msg.textContent = "Thanks — our team will be in touch shortly."; track("form_submit");
     } catch (err) {
       msg.className = "msg err"; msg.textContent = "Sorry, that didn't send. Please call or text (415) 900-6186.";
     } finally { send.disabled = false; send.textContent = "Send details"; }
