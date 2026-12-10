@@ -5,7 +5,7 @@ Conversion-focused website and digital business card for **Monida Hospitality So
 - **Website:** `/` — single page: hero with "Our focus / Priorities" board, Revenue · Cost · Compliance live charts, services, how we work, about, first call, FAQ, inquiry form, final call-to-action.
 - **Digital card:** `/card/` — Call, Text, Email, Save to Contacts (vCard 3.0), and two QR codes.
 
-Staging URL (once GitHub Pages is on): https://ankurkushwaha9.github.io/monida-hospitality/
+Live site: https://monidahospitality.com · Digital card: https://monidahospitality.com/card/
 
 ---
 
@@ -15,31 +15,48 @@ Everything about the business lives in **one file**: [`assets/js/config.js`](ass
 
 | Field | What it controls | Current |
 |---|---|---|
-| `title` | Title on the card, About section and vCard | `null` (placeholder shown) |
-| `linkedin` | LinkedIn link on card, footer and vCard | `null` (placeholder shown) |
-| `serviceArea` | Footer service area | `null` (placeholder shown) |
+| `title` | Title on the card, About section and vCard | "Founder" (general — refine post-launch) |
+| `linkedin` | LinkedIn link on card, footer and vCard | `null` (hidden until set) |
+| `serviceArea` | Footer service area | `null` (hidden until set) |
 | `formspreeId` | Turns the inquiry form on | `null` (form hidden on the live site) |
 | `phoneDisplay` / `phoneE164` | Phone shown / phone dialed | (415) 900-6186 |
 | `email` | Email links and vCard | monida.solutions@gmail.com |
-| `siteUrl` / `cardUrl` / `staging` | Web addresses + "STAGING — NOT FOR PRINT" badge on QR codes | staging |
+| `siteUrl` / `cardUrl` / `staging` | Web addresses + "STAGING — NOT FOR PRINT" badge on QR codes | monidahospitality.com, `staging: false` |
 
 Set a value in quotes (e.g. `title: "Founder & Managing Partner",`) and commit. Leave `null` to hide it.
 
 **Phone number note:** the number also appears directly in `index.html`, `card/index.html` and `404.html` (`tel:` / `sms:` links and visible text). If it changes, search-and-replace `4159006186` and `(415) 900-6186` in those files too.
 
-Other content still marked as placeholders (search for `class="ph"`): bio, headshot, brand/PMS experience, two FAQ answers.
+Launch copy for the title, bio and the engagements FAQ is deliberately general — see the post-launch to-do list below.
 
 ---
 
-## Going live on the domain (monidahospitality.com)
+## Domain setup (monidahospitality.com)
 
-1. Register the domain.
-2. In `assets/js/config.js`: set `siteUrl` to `https://monidahospitality.com/`, `cardUrl` to `https://monidahospitality.com/card/`, and `staging: false` (removes the QR badge).
-3. Replace `https://ankurkushwaha9.github.io/monida-hospitality/` with `https://monidahospitality.com/` in `index.html` (canonical, og:url, og:image, JSON-LD), `card/index.html` (og:image), `robots.txt` and `sitemap.xml`.
-4. In `404.html`, replace `/monida-hospitality/` with `/` (four places).
-5. Add a file named `CNAME` containing `monidahospitality.com`.
-6. Repository **Settings → Pages → Custom domain**, then add DNS records at the registrar as GitHub instructs, and enable **Enforce HTTPS**.
-7. Scan both QR codes on an iPhone and an Android before printing anything.
+- `CNAME` file contains `monidahospitality.com`.
+- DNS at Hostinger: four A records for `@` → 185.199.108.153 / .109.153 / .110.153 / .111.153, and CNAME `www` → `monidahospitality.github.io`.
+- GitHub: domain verified under account **Settings → Pages**; repo **Settings → Pages** deploys from `main` / root with **Enforce HTTPS** on.
+
+## Post-launch to-do
+
+Content (launch copy is general — replace with confirmed details):
+- [ ] Pankaj's exact title (currently "Founder") — `config.js`, `index.html` About, `card/index.html`
+- [ ] Personal bio (2–3 sentences) — `index.html` About
+- [ ] Headshot (About section currently shows the logo)
+- [ ] LinkedIn URL — `config.js` → `linkedin`
+- [ ] Service area — `config.js` → `serviceArea`
+- [ ] Brands / franchise / PMS experience line — About section
+- [ ] FAQ: confirm how engagements are structured (currently general)
+- [ ] FAQ: "Is the first consultation free?" (removed for launch — add back once decided)
+
+Features & presence:
+- [ ] Inquiry form — Pankaj creates Formspree account, set `formspreeId` (form is hidden until then)
+- [ ] Google Business Profile
+- [ ] Google Search Console — verify domain, submit `sitemap.xml`
+- [ ] Domain email (e.g. pankaj@monidahospitality.com) at Hostinger
+- [ ] Background theme (trial built, parked) — needs a clean background image without logo/text
+- [ ] Print QR codes only after scanning both on iPhone + Android
+- [ ] Delete the `write-test` branch
 
 ## Turning on the inquiry form
 
@@ -65,7 +82,7 @@ assets/js/vendor/qrcode.js  qrcode-generator 1.4.4 (MIT, Kazuhiko Arase)
 assets/logo/          Logo files (PNG masters + WebP for the web)
 assets/og-image.jpg   Link preview image (1200x630)
 favicon/              Browser and home-screen icons, web manifest
-robots.txt, sitemap.xml, .nojekyll
+robots.txt, sitemap.xml, .nojekyll, CNAME
 ```
 
 ## Design

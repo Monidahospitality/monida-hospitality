@@ -6,7 +6,7 @@
 window.MONIDA = {
   company: "Monida Hospitality Solutions",
   name: { first: "Pankaj", last: "Sangwan" },
-  title: null,                       // PLACEHOLDER — e.g. "Founder & Managing Partner"
+  title: "Founder",                  // general for launch; refine later (see README post-launch to-do)
   phoneDisplay: "(415) 900-6186",
   phoneE164: "+14159006186",
   email: "monida.solutions@gmail.com",
@@ -14,8 +14,8 @@ window.MONIDA = {
   serviceArea: null,                 // PLACEHOLDER — e.g. "Mountain West"
   formspreeId: null,                 // PLACEHOLDER — Pankaj's Formspree form ID; form stays hidden until set
 
-  // Staging until the domain is registered. Switch both lines and set staging:false on launch.
-  siteUrl: "https://ankurkushwaha9.github.io/monida-hospitality/",
-  cardUrl: "https://ankurkushwaha9.github.io/monida-hospitality/card/",
-  staging: true
+  // Live on the custom domain. staging:true would show the "not for print" badge on the QR codes.
+  siteUrl: "https://monidahospitality.com/",
+  cardUrl: "https://monidahospitality.com/card/",
+  staging: false
 };
