@@ -57,6 +57,8 @@ Features & presence:
 - [ ] Background theme (trial built, parked) — needs a clean background image without logo/text
 - [ ] Print QR codes only after scanning both on iPhone + Android
 - [ ] Delete the `write-test` branch
+- [ ] Digital card: add a small "← monidahospitality.com" back link at the top (for visitors who arrive by scanning a printed card)
+- [ ] Optional: "Open digital card" text link under the footer QR code (dropped for launch — footer shows the QR only)
 
 ## Turning on the inquiry form
 
