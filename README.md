@@ -1,8 +1,8 @@
 # Monida Hospitality Solutions — Website & Digital Card
 
-Conversion-focused website and digital business card for **Monida Hospitality Solutions** (Pankaj Sangwan) — hotel management, franchise & PIP consulting, renovations, and revenue/OTA management for limited-service and select-service hotels.
+Conversion-focused website and digital business card for **Monida Hospitality Solutions** (Pankaj Sangwan) — hotel management, franchise & PIP consulting, renovations, and rate/OTA management for limited-service and select-service hotels.
 
-- **Website:** `/` — single page: hero with "Our focus / Priorities" board, Revenue · Cost · Compliance live charts, services, how we work, about, first call, FAQ, inquiry form, final call-to-action.
+- **Website:** `/` — single page: hero with "Our focus / Priorities" board, Management · Cost · Compliance live charts, services, how we work, about, first call, FAQ, inquiry form, final call-to-action.
 - **Digital card:** `/card/` — Call, Text, Email, Save to Contacts (vCard 3.0), and two QR codes.
 
 Live site: https://monidahospitality.com · Digital card: https://monidahospitality.com/card/
