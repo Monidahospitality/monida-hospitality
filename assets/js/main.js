@@ -9,7 +9,7 @@
     mgmt: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
     pip: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
     reno: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>',
-    rev: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'
+    rev: '<path d="M20.5 13.5l-7 7a1.5 1.5 0 0 1-2.1 0L3 12V3h9l8.5 8.4a1.5 1.5 0 0 1 0 2.1z"/><circle cx="7.5" cy="7.5" r="1.4"/>'
   };
   const SERVICES = [
     { icon: "mgmt", title: "Hotel Management",
@@ -24,10 +24,10 @@
       problem: "Overruns, delays, uncoordinated contractors and too many rooms out of order.",
       approach: "Planning and sequencing, room-turn scheduling, vendor coordination, budget and scope tracking.",
       outcome: "More organized projects and protected day-to-day operations." },
-    { icon: "rev", title: "Revenue & OTA Management",
-      problem: "Heavy OTA reliance, commission pressure and thin net booking profit.",
+    { icon: "rev", title: "Rate & OTA Management",
+      problem: "Heavy OTA reliance, commission pressure and thin net booking margins.",
       approach: "Rate review, channel-mix analysis, distribution strategy and direct-booking opportunities.",
-      outcome: "Better-informed pricing and a stronger focus on net revenue." }
+      outcome: "Clearer decisions on rates and channels." }
   ];
   const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   $("#svc-grid").innerHTML = SERVICES.map((s) => `
@@ -38,12 +38,12 @@
         <div><dt>Our approach</dt><dd>${escH(s.approach)}</dd></div>
         <div><dt>The outcome</dt><dd>${escH(s.outcome)}</dd></div>
       </dl>
-      <a href="tel:${C.phoneE164}" data-ev="phone_click">Talk about ${escH(s.title.toLowerCase())} →</a>
+      <a href="tel:${C.phoneE164}" data-ev="phone_click">Talk about ${escH(s.title.toLowerCase().replace(/\b(pip|ota)\b/g, (m) => m.toUpperCase()))} →</a>
     </article>`).join("");
 
   // ---- Hero board tabs: "Our focus" by default; visitors switch to "Priorities" themselves ----
   const board = $("#board"), tabs = [...board.querySelectorAll('[role="tab"]')], sub = $("#bsub");
-  const subs = { "t-pri": "This quarter", "t-fit": "Revenue on a solid base" };
+  const subs = { "t-pri": "This quarter", "t-fit": "Management on a solid base" };
   function show(id) {
     tabs.forEach((t) => { const on = t.id === id; t.setAttribute("aria-selected", String(on)); $("#" + t.getAttribute("aria-controls")).classList.toggle("on", on); });
     sub.textContent = subs[id];
@@ -58,7 +58,7 @@
   show("t-fit");
   window.addEventListener("pageshow", (e) => { if (e.persisted) show("t-fit"); });
 
-  // ---- Revenue / Cost / Compliance: live charts ----
+  // ---- Management / Cost / Compliance: live charts ----
   // Each chart draws left-to-right with a leading dot, then the dot blinks; the cycle repeats while visible.
   const pillars = $("#pillars");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
